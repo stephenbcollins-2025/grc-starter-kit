@@ -1,0 +1,23 @@
+function,category_id,category,current_tier,target_tier,owner,evidence,notes
+GOVERN,GV.OC,Organizational Context,1,3,IT Director,Mission/stakeholder doc,Security objectives not tied to business goals
+GOVERN,GV.RM,Risk Management Strategy,1,3,CISO,Risk appetite statement,No approved risk appetite
+GOVERN,GV.RR,"Roles, Responsibilities, Authorities",2,3,CISO,RACI,Security owner named; no backup
+GOVERN,GV.PO,Policy,2,3,CISO,Policy library,Policies exist; not reviewed in 2 years
+GOVERN,GV.OV,Oversight,1,3,Leadership,Quarterly risk review minutes,No board-level reporting
+GOVERN,GV.SC,Cybersecurity Supply Chain Risk Management,1,3,Procurement,Vendor inventory + SOC 2 reports,Vendors not risk-tiered
+IDENTIFY,ID.AM,Asset Management,2,4,IT Ops,CMDB export,Cloud assets missing from inventory
+IDENTIFY,ID.RA,Risk Assessment,1,3,Security,Risk register,Register started; not scored consistently
+IDENTIFY,ID.IM,Improvement,1,3,Security,Lessons-learned log,No post-incident reviews
+PROTECT,PR.AA,"Identity Management, Authentication, and Access Control",2,4,IT Ops,"MFA report, access reviews",MFA on email only; no quarterly access review
+PROTECT,PR.AT,Awareness and Training,2,3,HR,LMS completion,Annual training only; no phishing simulation
+PROTECT,PR.DS,Data Security,2,3,IT Ops,"Encryption settings, backup logs",Laptops encrypted; backups untested
+PROTECT,PR.PS,Platform Security,2,3,IT Ops,"Patch reports, hardening baselines","Patch SLA met for OS, not for apps"
+PROTECT,PR.IR,Technology Infrastructure Resilience,2,3,IT Ops,"Network diagram, firewall rules",Flat internal network
+DETECT,DE.CM,Continuous Monitoring,1,4,Security,SIEM dashboards,Logs collected; no alerting use cases
+DETECT,DE.AE,Adverse Event Analysis,1,3,Security,Triage runbooks,No defined triage process
+RESPOND,RS.MA,Incident Management,1,3,Security,IR plan,IR plan drafted; never exercised
+RESPOND,RS.AN,Incident Analysis,1,3,Security,Forensics procedure,No evidence-handling procedure
+RESPOND,RS.CO,Incident Response Reporting and Communication,1,3,Legal,Notification matrix,Breach notification duties not mapped
+RESPOND,RS.MI,Incident Mitigation,2,3,IT Ops,EDR containment logs,EDR can isolate; no playbooks
+RECOVER,RC.RP,Incident Recovery Plan Execution,1,3,IT Ops,DR test report,No restore test in 12 months
+RECOVER,RC.CO,Incident Recovery Communication,1,3,Comms,Comms templates,No customer comms templates
