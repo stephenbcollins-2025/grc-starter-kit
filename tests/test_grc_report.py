@@ -31,3 +31,23 @@ def test_validator_rejects_bad_gap_rows():
 
 def test_report_is_up_to_date():
     assert g.OUT.read_text() == g.report(g.read(g.GAP), g.read(g.RISK)), "run scripts/grc_report.py"
+
+
+def test_crosswalk_maps_every_area_to_every_framework():
+    assert g.validate_crosswalk(g.read(g.CROSSWALK)) == []
+    assert len(g.read(g.CROSSWALK)) == 19
+
+
+def test_crosswalk_validator_flags_gaps_and_bad_hipaa_refs():
+    row = {"control_area": "Backup", "nist_csf_2_0": "PR.DS-11", "cis_v8": "11", "iso_27001_2022": "8.13",
+           "soc2_tsc": "A1.2", "pci_dss_4_0": "", "hipaa_security_rule": "Backup rule"}
+    errs = "\n".join(g.validate_crosswalk([row, dict(row)]))
+    assert "no pci_dss_4_0 mapping" in errs
+    assert "should cite 45 CFR 164.x" in errs
+    assert "duplicate control area" in errs
+
+
+def test_report_states_exposure_reduction():
+    text = g.report(g.read(g.GAP), g.read(g.RISK))
+    assert "Planned treatments cut total risk exposure" in text
+    assert "Residual risk heat map" in text
