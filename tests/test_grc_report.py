@@ -51,3 +51,10 @@ def test_report_states_exposure_reduction():
     text = g.report(g.read(g.GAP), g.read(g.RISK))
     assert "Planned treatments cut total risk exposure" in text
     assert "Residual risk heat map" in text
+
+
+def test_vendor_questionnaire_weights_total_100():
+    rows = g.read(g.ROOT / "vendor" / "vendor_risk_questionnaire.csv")
+    assert sum(int(r["weight"]) for r in rows) == 100
+    assert len({r["id"] for r in rows}) == len(rows)
+    assert all(r["short_form"] in ("yes", "no") for r in rows)
