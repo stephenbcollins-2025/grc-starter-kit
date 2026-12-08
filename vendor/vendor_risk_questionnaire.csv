@@ -1,0 +1,14 @@
+id,domain,question,weight,short_form,evidence_requested
+VQ-01,Governance,Do you hold a current SOC 2 Type II report or ISO 27001 certificate covering the service we will use?,10,yes,Report or certificate with scope and date
+VQ-02,Governance,Do you have a named security leader and written security policies reviewed in the last 12 months?,5,yes,Policy list and review dates
+VQ-03,Identity,Is MFA enforced for all of your staff with access to customer data and production systems?,10,yes,Screenshot or attestation
+VQ-04,Identity,Do you support SSO (SAML or OIDC) and SCIM for our users?,5,no,Product documentation
+VQ-05,Data protection,Is our data encrypted in transit (TLS 1.2+) and at rest (AES-256 or equivalent)?,10,yes,Architecture or encryption summary
+VQ-06,Data protection,Where is our data stored and processed (countries and regions)?,5,yes,Data location statement
+VQ-07,Data protection,Will our data or prompts be used to train AI models? Can we opt out?,5,yes,Data use terms
+VQ-08,Operations,Do you run vulnerability scans at least monthly and an independent penetration test at least annually?,10,no,Most recent pen test summary letter
+VQ-09,Operations,Are production access and administrative actions logged and kept for at least 12 months?,5,no,Logging summary
+VQ-10,Resilience,Do you back up our data with an immutable or offline copy and test restores at least annually?,10,no,Backup and restore test summary
+VQ-11,Incident response,Will you notify us of a security incident affecting our data within 72 hours?,10,yes,Contract clause
+VQ-12,Third parties,Do you list your subprocessors and notify us before adding new ones?,5,yes,Subprocessor list
+VQ-13,Exit,Will you return or delete our data within 30 days of contract end and confirm in writing?,10,yes,Contract clause
