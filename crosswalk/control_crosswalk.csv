@@ -1,20 +1,20 @@
-control_area,nist_csf_2_0,cis_v8,iso_27001_2022,soc2_tsc,pci_dss_4_0
-Asset inventory,"ID.AM-01, ID.AM-02","1, 2",5.9,CC6.1,12.5.1
-Risk assessment,"GV.RM, ID.RA-03",—,"Clause 6.1.2, 5.7",CC3.2,12.3.1
-Security policy & governance,"GV.PO-01, GV.RR-02",—,"5.1, 5.2","CC5.3, CC1.3",12.1
-Identity & MFA,"PR.AA-01, PR.AA-03","5, 6.3, 6.4, 6.5","5.16, 5.17, 8.5",CC6.1,"8.3, 8.4"
-Least privilege & access reviews,PR.AA-05,"6.1, 6.2, 6.8","5.15, 5.18, 8.2","CC6.2, CC6.3",7.2
-Security awareness,"PR.AT-01, PR.AT-02",14,6.3,"CC1.4, CC2.2",12.6
-Data encryption,"PR.DS-01, PR.DS-02","3.10, 3.11",8.24,"CC6.1, CC6.7","3.5, 4.2"
-Secure configuration,PR.PS-01,4,8.9,CC7.1,2.2
-Vulnerability & patch management,"ID.RA-01, PR.PS-02",7,8.8,CC7.1,"6.3, 11.3"
-Malware defenses,DE.CM-09,10,8.7,CC6.8,5
-Logging & monitoring,"PR.PS-04, DE.CM-01, DE.CM-03","8, 13","8.15, 8.16",CC7.2,10
-Backup & recovery,"PR.DS-11, RC.RP-03",11,8.13,"A1.2, A1.3",—
-Incident response,"RS.MA, RS.AN, RS.CO",17,5.24–5.28,"CC7.3, CC7.4, CC7.5",12.10
-Third-party / vendor risk,GV.SC-01..10,15,5.19–5.22,CC9.2,12.8
-Change management,"PR.PS-01, ID.IM-03","4.1, 16.1",8.32,CC8.1,6.5.1
-Network security & segmentation,PR.IR-01,"12, 13","8.20, 8.22",CC6.6,1
-Secure software development,PR.PS-06,16,8.25–8.29,CC8.1,6.2
-Physical security,PR.AA-06,—,7.1–7.4,CC6.4,9
-Penetration testing,ID.IM-02,18,8.8,CC4.1,11.4
+control_area,nist_csf_2_0,cis_v8,iso_27001_2022,soc2_tsc,pci_dss_4_0,hipaa_security_rule
+Asset inventory,"ID.AM-01, ID.AM-02","1, 2",5.9,CC6.1,12.5.1,164.310(d)(1)
+Risk assessment,"GV.RM, ID.RA-03",—,"Clause 6.1.2, 5.7",CC3.2,12.3.1,164.308(a)(1)(ii)(A)–(B)
+Security policy & governance,"GV.PO-01, GV.RR-02",—,"5.1, 5.2","CC5.3, CC1.3",12.1,"164.308(a)(2), 164.316"
+Identity & MFA,"PR.AA-01, PR.AA-03","5, 6.3, 6.4, 6.5","5.16, 5.17, 8.5",CC6.1,"8.3, 8.4","164.312(a)(2)(i), 164.312(d)"
+Least privilege & access reviews,PR.AA-05,"6.1, 6.2, 6.8","5.15, 5.18, 8.2","CC6.2, CC6.3",7.2,"164.308(a)(3)–(4), 164.312(a)(1)"
+Security awareness,"PR.AT-01, PR.AT-02",14,6.3,"CC1.4, CC2.2",12.6,164.308(a)(5)
+Data encryption,"PR.DS-01, PR.DS-02","3.10, 3.11",8.24,"CC6.1, CC6.7","3.5, 4.2","164.312(a)(2)(iv), 164.312(e)(2)(ii)"
+Secure configuration,PR.PS-01,4,8.9,CC7.1,2.2,"164.310(c), 164.308(a)(1)(ii)(B)"
+Vulnerability & patch management,"ID.RA-01, PR.PS-02",7,8.8,CC7.1,"6.3, 11.3",164.308(a)(1)(ii)(B)
+Malware defenses,DE.CM-09,10,8.7,CC6.8,5,164.308(a)(5)(ii)(B)
+Logging & monitoring,"PR.PS-04, DE.CM-01, DE.CM-03","8, 13","8.15, 8.16",CC7.2,10,"164.312(b), 164.308(a)(1)(ii)(D)"
+Backup & recovery,"PR.DS-11, RC.RP-03",11,8.13,"A1.2, A1.3",—,164.308(a)(7)
+Incident response,"RS.MA, RS.AN, RS.CO",17,5.24–5.28,"CC7.3, CC7.4, CC7.5",12.10,164.308(a)(6)
+Third-party / vendor risk,GV.SC-01..10,15,5.19–5.22,CC9.2,12.8,"164.308(b)(1), 164.314(a)"
+Change management,"PR.PS-01, ID.IM-03","4.1, 16.1",8.32,CC8.1,6.5.1,164.308(a)(8)
+Network security & segmentation,PR.IR-01,"12, 13","8.20, 8.22",CC6.6,1,164.312(e)(1)
+Secure software development,PR.PS-06,16,8.25–8.29,CC8.1,6.2,—
+Physical security,PR.AA-06,—,7.1–7.4,CC6.4,9,164.310(a)(1)
+Penetration testing,ID.IM-02,18,8.8,CC4.1,11.4,164.308(a)(8)

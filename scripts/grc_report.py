@@ -21,6 +21,8 @@ from collections import defaultdict
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAP = ROOT / "assessment" / "nist_csf2_gap_assessment.csv"
 RISK = ROOT / "risk" / "risk_register.csv"
+CROSSWALK = ROOT / "crosswalk" / "control_crosswalk.csv"
+FRAMEWORKS = ["nist_csf_2_0", "cis_v8", "iso_27001_2022", "soc2_tsc", "pci_dss_4_0", "hipaa_security_rule"]
 OUT = ROOT / "reports" / "grc_summary.md"
 APPETITE = 6
 FUNCTIONS = {"GOVERN": "GV", "IDENTIFY": "ID", "PROTECT": "PR", "DETECT": "DE", "RESPOND": "RS", "RECOVER": "RC"}
@@ -71,6 +73,27 @@ def validate(gaps, risks) -> list[str]:
                 errs.append(f"{rid}: accepted risk ({res}) exceeds appetite ({APPETITE})")
         except ValueError:
             pass
+    return errs
+
+
+def validate_crosswalk(rows) -> list[str]:
+    """Every control area maps to every framework; use an em dash when a framework has no direct match."""
+    errs, seen = [], set()
+    if rows and set(FRAMEWORKS) - set(rows[0]):
+        return [f"crosswalk: missing column(s) {sorted(set(FRAMEWORKS) - set(rows[0]))}"]
+    for r in rows:
+        area = r["control_area"].strip()
+        if not area:
+            errs.append("crosswalk: row with no control_area")
+        if area in seen:
+            errs.append(f"crosswalk: duplicate control area '{area}'")
+        seen.add(area)
+        for fw in FRAMEWORKS:
+            if not (r.get(fw) or "").strip():
+                errs.append(f"crosswalk: '{area}' has no {fw} mapping (use — if none applies)")
+        hipaa = (r.get("hipaa_security_rule") or "").strip()
+        if hipaa not in ("", "—") and not hipaa.startswith("164."):
+            errs.append(f"crosswalk: '{area}' HIPAA mapping should cite 45 CFR 164.x")
     return errs
 
 
@@ -125,11 +148,11 @@ def report(gaps, risks) -> str:
 
 def main(argv) -> int:
     gaps, risks = read(GAP), read(RISK)
-    errs = validate(gaps, risks)
+    errs = validate(gaps, risks) + validate_crosswalk(read(CROSSWALK))
     if errs:
         print("\n".join(errs))
         return 1
-    print(f"{len(gaps)} CSF categories and {len(risks)} risks valid.")
+    print(f"{len(gaps)} CSF categories, {len(risks)} risks and the {len(FRAMEWORKS)}-framework crosswalk valid.")
     if "--check" not in argv:
         OUT.parent.mkdir(exist_ok=True)
         OUT.write_text(report(gaps, risks))
